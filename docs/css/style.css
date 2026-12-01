@@ -1,0 +1,67 @@
+:root{--ink:#18324B;--muted:#526273;--blue:#2878C8;--orange:#E37A28;--red:#C43E4D;--line:#DCE3EB;--bg:#F4F7FA;--card:#fff}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic","Meiryo",system-ui,sans-serif;line-height:1.55;
+     padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+.wrap{max-width:1100px;margin:0 auto;padding:16px}
+h1{font-size:20px;margin:8px 0 2px}
+.sub{color:var(--muted);font-size:13px;margin:0 0 16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;margin-bottom:14px}
+.controls{display:grid;grid-template-columns:1fr;gap:14px}
+@media(min-width:720px){.controls{grid-template-columns:1.4fr 1fr}}
+.drop{border:2px dashed #aebdcc;border-radius:10px;padding:22px 14px;text-align:center;cursor:pointer;background:#fafcfe}
+.drop.over{border-color:var(--blue);background:#eef5fc}
+.drop strong{display:block;font-size:15px}
+.drop span{font-size:12px;color:var(--muted)}
+label{display:block;font-size:13px;color:var(--muted);margin-bottom:4px}
+input[type=datetime-local]{width:100%;padding:10px;font-size:16px;border:1px solid #b9c6d3;border-radius:8px;background:#fff;color:var(--ink)}
+button{font:inherit;font-size:15px;padding:10px 16px;border-radius:8px;border:1px solid var(--blue);background:var(--blue);color:#fff;cursor:pointer}
+button.secondary{background:#fff;color:var(--blue)}
+button:disabled{opacity:.45;cursor:default}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.err{background:#fdecee;border:1px solid #f0b8bf;color:#8f2230;border-radius:8px;padding:10px 12px;font-size:14px;white-space:pre-wrap}
+.note{font-size:12px;color:var(--muted)}
+.kpis{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+@media(min-width:720px){.kpis{grid-template-columns:repeat(4,1fr)}}
+.kpi{border:1px solid var(--line);border-radius:8px;padding:10px 12px}
+.kpi small{display:block;color:var(--muted);font-size:12px}
+.kpi b{font-size:22px}
+.kpi.fc b{color:var(--red)}
+h2{font-size:15px;margin:0 0 8px}
+svg{width:100%;height:auto;display:block}
+.legend{display:flex;gap:14px;font-size:12px;color:var(--muted);flex-wrap:wrap;margin-top:4px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:4px;vertical-align:-1px}
+.tables{display:grid;grid-template-columns:1fr;gap:12px}
+@media(min-width:720px){.tables{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:1000px){.tables{grid-template-columns:repeat(3,1fr)}}
+table{width:100%;border-collapse:collapse;font-size:13px}
+caption{background:var(--ink);color:#fff;text-align:left;padding:5px 8px;border-radius:5px;font-size:13px;margin-bottom:2px}
+td{padding:3px 8px;border-bottom:1px solid var(--line)}
+td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+tr.other td{color:var(--muted)}
+.hidden{display:none}
+
+/* ---- 印刷シート(A4横1枚) ----
+   幅1050px固定で組み、高さが1枚に収まらない場合は ui.js が transform: scale で縮小する。 */
+#sheet{display:none}
+#sheet.measuring{display:block;position:absolute;left:-99999px;top:0;visibility:hidden}
+#sheet-frame{width:1050px;overflow:hidden}
+#sheet-inner{width:1050px;transform-origin:top left;color:var(--ink);font-size:12px;line-height:1.35}
+#sheet-inner h1{font-size:20px;margin:0}
+#sheet-inner .head{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+#sheet-inner .kpis{grid-template-columns:repeat(4,1fr);margin:6px 0}
+#sheet-inner .kpi{padding:5px 10px}
+#sheet-inner .kpi b{font-size:18px}
+#sheet-inner .tables{display:block;column-count:var(--cols,3);column-gap:8px;margin-top:6px}
+#sheet-inner table{font-size:11px;break-inside:avoid;margin-bottom:6px}
+#sheet-inner td{padding:1px 6px}
+#sheet-inner caption{font-size:11px;padding:3px 6px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+#sheet-inner .legend{margin:0;justify-content:flex-end}
+
+@media print{
+  @page{size:A4 landscape;margin:8mm}
+  html,body{background:#fff;margin:0;padding:0}
+  #app{display:none!important}
+  #sheet{display:block}
+  #sheet-inner svg,#sheet-inner caption,#sheet-inner i{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}

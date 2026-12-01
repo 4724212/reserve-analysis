@@ -1,0 +1,9 @@
+node_modules/
+.DS_Store
+__pycache__/
+reservation_report/
+
+# 実データ(個人情報を含むCSV)を誤ってコミットしないよう、CSVは既定で除外。
+# tests/fixtures のダミーデータだけ許可する。
+*.csv
+!tests/fixtures/*.csv

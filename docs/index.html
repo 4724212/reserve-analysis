@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>予約集計・販売予測</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="wrap" id="app">
+  <h1>予約集計・販売予測</h1>
+  <p class="sub">予約CSVを読み込み、枚数の集計と二次近似による販売予測を表示します。CSVはこの端末のブラウザ内だけで処理され、外部には送信されません。氏名・住所・メール・電話番号は集計に使わず、表示もしません。</p>
+
+  <div class="card">
+    <div class="controls">
+      <div>
+        <div class="drop" id="drop" tabindex="0" role="button" aria-label="CSVファイルを選択">
+          <strong id="fname">CSVファイルを選択、またはここにドロップ</strong>
+          <span>UTF-8 / Shift_JIS(CP932)に対応。1行目がタイトル行でも読み込めます</span>
+        </div>
+        <input type="file" id="file" accept=".csv,text/csv,text/plain" class="hidden">
+      </div>
+      <div>
+        <label for="target">予測したい日時</label>
+        <input type="datetime-local" id="target">
+        <div class="row">
+          <button id="run" disabled>分析する</button>
+          <button id="print" class="secondary hidden">PDF保存 / 印刷(A4横1枚)</button>
+        </div>
+        <p class="note" id="printhint" style="margin:8px 0 0"></p>
+      </div>
+    </div>
+    <div id="error" class="err hidden" style="margin-top:12px"></div>
+  </div>
+
+  <div id="result" class="hidden">
+    <div class="card">
+      <div class="kpis" id="kpis"></div>
+      <p class="note" id="meta" style="margin:10px 0 0"></p>
+    </div>
+    <div class="card">
+      <h2>予約更新時刻ごとの累計販売枚数と二次近似</h2>
+      <div id="chart"></div>
+      <div class="legend"><span><i style="background:var(--blue)"></i>実績</span><span><i style="background:var(--orange)"></i>二次近似</span><span><i style="background:var(--red)"></i>予測</span></div>
+    </div>
+    <div class="card">
+      <h2>分類別 枚数</h2>
+      <div class="tables" id="tables"></div>
+      <p class="note" style="margin:10px 0 0">分類別の数値はCSV行の枚数合計です。販売窓口・公演日時は全項目、その他の分類は上位項目とその他を表示します。</p>
+    </div>
+  </div>
+</div>
+
+<!-- 印刷専用シート: 画面では非表示。印刷時にA4横1枚へ自動で縮小して収めます -->
+<div id="sheet" aria-hidden="true">
+  <div id="sheet-frame"><div id="sheet-inner"></div></div>
+</div>
+
+<script src="js/core.js"></script>
+<script src="js/ui.js"></script>
+</body>
+</html>
