@@ -57,3 +57,17 @@ test("近似値が負になる場合は0枚", () => {
   assert.ok(fc.raw < 0 || fc.estimate >= 0);
   assert.ok(fc.estimate >= 0);
 });
+
+test("決定係数 R²", () => {
+  // 完全な二次曲線 y = x^2 なら R² = 1
+  const xs = [0, 1, 2, 3, 4], ys = xs.map(x => x * x);
+  assert.ok(Math.abs(C.rSquared(xs, ys, [1, 0, 0]) - 1) < 1e-12);
+  // 平均だけを返す当てはめなら R² = 0
+  const noisy = [1, 3, 2, 4, 5], mean = 3;
+  assert.ok(Math.abs(C.rSquared(xs, noisy, [0, 0, mean])) < 1e-12);
+  // 全点が同じ値なら定義できない
+  assert.strictEqual(C.rSquared(xs, [2, 2, 2, 2, 2], [0, 0, 2]), null);
+  // 実データでは 0〜1 の範囲(最小二乗フィットなので負にならない)
+  const r2 = forecast("form_name_format.csv", "2026-07-12 12:00").r2;
+  assert.ok(r2 > 0 && r2 <= 1, String(r2));
+});

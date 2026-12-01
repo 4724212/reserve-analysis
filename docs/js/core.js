@@ -168,6 +168,16 @@ function quadraticFit(xs, ys) {
   return [a, b, c];
 }
 
+/* 決定係数 R² = 1 - 残差平方和 / 全平方和。全点が同じ値(全平方和が0)のときは null */
+function rSquared(xs, ys, coef) {
+  const [a, b, c] = coef;
+  const mean = ys.reduce((s, y) => s + y, 0) / ys.length;
+  const ssTot = ys.reduce((s, y) => s + (y - mean) ** 2, 0);
+  if (ssTot === 0) return null;
+  const ssRes = ys.reduce((s, y, i) => s + (y - (a * xs[i] * xs[i] + b * xs[i] + c)) ** 2, 0);
+  return 1 - ssRes / ssTot;
+}
+
 function createForecast(rows, headers, targetMs) {
   const find = names => { const m = new Map(headers.map(h => [clean(h), h])); for (const n of names) if (m.has(clean(n))) return m.get(clean(n)); return null; };
   const updatedCol = find(["最終更新日時", "更新日時", "受付日時", "予約日時", "申込日時"]);
@@ -210,9 +220,10 @@ function createForecast(rows, headers, targetMs) {
   if (points.length < 3) throw new Error(`二次近似には予約更新時刻が異なるデータが3点以上必要です(現在${points.length}点)`);
   const xs = points.map(p => (p[0] - origin) / DAY), ys = points.map(p => p[1]);
   const coef = quadraticFit(xs, ys);
+  const r2 = rSquared(xs, ys, coef);
   const tx = (targetMs - origin) / DAY;
   const est = coef[0] * tx * tx + coef[1] * tx + coef[2];
-  return {target: targetMs, estimate: Math.max(0, Math.round(est)), raw: est, points, origin, coef, skipped, historyRows: rows.length, validUpdates};
+  return {target: targetMs, estimate: Math.max(0, Math.round(est)), raw: est, r2, points, origin, coef, skipped, historyRows: rows.length, validUpdates};
 }
 
 function reservationCounts(rows, cols, key) {
@@ -227,7 +238,7 @@ function reservationCounts(rows, cols, key) {
 
 
 
-const api = {ALIASES, parseCSV, readTable, resolveColumns, createForecast, parseDatetime, reservationCounts, decodeBytes, number, fmtDT};
+const api = {ALIASES, parseCSV, readTable, resolveColumns, createForecast, rSquared, parseDatetime, reservationCounts, decodeBytes, number, fmtDT};
 if (typeof module !== "undefined" && module.exports) module.exports = api;
 else root.YoyakuCore = api;
 })(typeof self !== "undefined" ? self : globalThis);

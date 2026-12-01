@@ -22,7 +22,7 @@ button:disabled{opacity:.45;cursor:default}
 .err{background:#fdecee;border:1px solid #f0b8bf;color:#8f2230;border-radius:8px;padding:10px 12px;font-size:14px;white-space:pre-wrap}
 .note{font-size:12px;color:var(--muted)}
 .kpis{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
-@media(min-width:720px){.kpis{grid-template-columns:repeat(4,1fr)}}
+@media(min-width:720px){.kpis{grid-template-columns:repeat(5,1fr)}}
 .kpi{border:1px solid var(--line);border-radius:8px;padding:10px 12px}
 .kpi small{display:block;color:var(--muted);font-size:12px}
 .kpi b{font-size:22px}
@@ -49,7 +49,7 @@ tr.other td{color:var(--muted)}
 #sheet-inner{width:1050px;transform-origin:top left;color:var(--ink);font-size:12px;line-height:1.35}
 #sheet-inner h1{font-size:20px;margin:0}
 #sheet-inner .head{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
-#sheet-inner .kpis{grid-template-columns:repeat(4,1fr);margin:6px 0}
+#sheet-inner .kpis{grid-template-columns:repeat(5,1fr);margin:6px 0}
 #sheet-inner .kpi{padding:5px 10px}
 #sheet-inner .kpi b{font-size:18px}
 #sheet-inner .tables{display:block;column-count:var(--cols,3);column-gap:8px;margin-top:6px}

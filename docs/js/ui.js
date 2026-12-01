@@ -53,6 +53,7 @@ function kpisHTML(fc) {
     ["最新累計(枚)", latest.toLocaleString(), ""],
     ["予測日時", fmtDT(fc.target), ""],
     ["予測販売枚数", fc.estimate.toLocaleString() + " 枚", "fc"],
+    ["決定係数 R²", fc.r2 == null ? "-" : fc.r2.toFixed(4), ""],
     ["CSV行の枚数合計", qtys.length ? qtys.reduce((a, b) => a + b, 0).toLocaleString() + " 枚" : "-", ""]
   ];
   return kpis.map(k => `<div class="kpi ${k[2]}"><small>${k[0]}</small><b>${esc(k[1])}</b></div>`).join("");
@@ -64,6 +65,7 @@ function metaText(fc) {
   const meta = [`履歴行 ${fc.historyRows.toLocaleString()}行`, `有効更新 ${fc.validUpdates.toLocaleString()}件`];
   if (amounts.length) meta.push(`CSV行の合計金額 ¥${Math.round(amounts.reduce((a, b) => a + b, 0)).toLocaleString()}`);
   if (fc.skipped) meta.push(`日時・枚数を読み取れず除外 ${fc.skipped.toLocaleString()}行`);
+  if (fc.r2 != null && fc.r2 < 0.8) meta.push("R²が低く、二次近似の当てはまりは良くありません(予測の信頼性は低め)");
   if (fc.raw < 0) meta.push("近似値が負になったため0枚と表示(予測日時が遠すぎる可能性)");
   meta.push("作業日時 " + new Date().toLocaleString("ja-JP", {timeZone: "Asia/Tokyo"}) + "(日本時間)");
   return meta.join("　|　");
@@ -95,7 +97,7 @@ function chartSVG(fc, id, H) {
     <polyline points="${line}" fill="none" stroke="#2878C8" stroke-width="1.5"/>${dots}
     <polyline points="${curve}" fill="none" stroke="#E37A28" stroke-width="2.2" clip-path="url(#${id})"/>
     <circle cx="${sx(tx)}" cy="${sy(fc.estimate)}" r="6" fill="#C43E4D"/>
-    <text x="${Math.min(sx(tx) - 12, W - R)}" y="${sy(fc.estimate) < T + 24 ? sy(fc.estimate) + 22 : sy(fc.estimate) - 10}" text-anchor="end" font-size="13" fill="#C43E4D">予測 ${fc.estimate.toLocaleString()}枚</text></svg>`;
+    <text x="${Math.min(sx(tx) - 12, W - R)}" y="${sy(fc.estimate) < T + 24 ? sy(fc.estimate) + 22 : sy(fc.estimate) - 10}" text-anchor="end" font-size="13" fill="#C43E4D">予測 ${fc.estimate.toLocaleString()}枚${fc.r2 == null ? "" : `(R² ${fc.r2.toFixed(3)})`}</text></svg>`;
 }
 
 function tablesHTML(chunk) {
