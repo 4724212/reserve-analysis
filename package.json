@@ -1,0 +1,10 @@
+{
+  "name": "yoyaku-app",
+  "version": "1.0.0",
+  "private": true,
+  "description": "予約CSVの集計・販売予測(ブラウザ完結)",
+  "scripts": {
+    "test": "node --test tests/core.test.js",
+    "start": "python3 -m http.server 8080 --directory docs"
+  }
+}
